@@ -7,8 +7,8 @@ import librosa
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-#model_name = "/training-1/modelhub/granite-speech-3.3-2b"
-model_name = "logs/checkpoint-195"
+model_name = "/training-1/modelhub/granite-speech-3.3-2b"
+#model_name = "logs/checkpoint-195"
 processor = AutoProcessor.from_pretrained(model_name)
 tokenizer = processor.tokenizer
 model = AutoModelForSpeechSeq2Seq.from_pretrained(
@@ -19,7 +19,7 @@ model = AutoModelForSpeechSeq2Seq.from_pretrained(
 
 user_prompt = "<|audio|>can you transcribe the speech into a written format?"
 dataset_entries = []
-with open("dataset/test", encoding="UTF-8") as rf:
+with open("dataset/test.jsonl", encoding="UTF-8") as rf:
     for line in rf:
         entry = json.loads(line.strip())
         dataset_entries.append(entry)
@@ -34,7 +34,7 @@ for entry in dataset_entries:
     # run the processor+model
     model_inputs = processor(prompt, y, device=device, return_tensors="pt").to(device)
     model_outputs = model.generate(**model_inputs, max_new_tokens=200, do_sample=False, num_beams=1)
-    
+
     # Transformers includes the input IDs in the response.
     num_input_tokens = model_inputs["input_ids"].shape[-1]
     new_tokens = torch.unsqueeze(model_outputs[0, num_input_tokens:], dim=0)

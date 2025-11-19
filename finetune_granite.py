@@ -54,7 +54,7 @@ with open("url.txt", encoding="UTF-8") as rf:
 
 def load_dataset(path, split):
     entries = []
-    with open(f"{path}/{split}", encoding="UTF-8") as rf:
+    with open(f"{path}/{split}.jsonl", encoding="UTF-8") as rf:
         for line in rf:
             entry = json.loads(line.strip())
             entries.append(entry)
