@@ -4,6 +4,7 @@ from transformers import AutoProcessor, AutoModelForSpeechSeq2Seq
 from huggingface_hub import hf_hub_download
 import json
 import librosa
+import jiwer
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -17,8 +18,8 @@ model = AutoModelForSpeechSeq2Seq.from_pretrained(
 
 
 
-user_prompt = "<|audio|>can you transcribe the speech into a written format?"
 dataset_entries = []
+
 with open("dataset/test.jsonl", encoding="UTF-8") as rf:
     for line in rf:
         entry = json.loads(line.strip())
