@@ -63,19 +63,13 @@ with open("dataset/test.jsonl", encoding="UTF-8") as rf:
         entry = json.loads(line.strip())
         dataset_entries.append(entry)
 for entry in dataset_entries:
-    instruction = "Please transcribe the following audio to text<|audio|>"
-    chat = [
-        #dict(role="system", content=system_prompt),
-        dict(role="user", content=instruction),
-    ]
-    prompt = tokenizer.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
-    y, sr = librosa.load(entry["audio"])
+    y, sr = librosa.load(entry["audio"], sr=16000)
 
     transcription = transcribe(y)[0]
     wer = jiwer.wer(entry["text"], transcription)
     instruction = f"Beantworte die Frage '{entry["question"]}' aus dem Inhalt des folgenden Texts: {transcription}"
     response = llm_response(instruction)[0]
-    
+
     print(f"Transcription Ground Truth: {entry["text"]}")
     print(f"ALM Transcription: {entry["text"]}")
     print(f"Word Error Rate: {wer}")

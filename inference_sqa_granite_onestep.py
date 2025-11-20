@@ -31,7 +31,7 @@ for entry in dataset_entries:
         dict(role="user", content=instruction),
     ]
     prompt = tokenizer.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
-    y, sr = librosa.load(entry["audio"])
+    y, sr = librosa.load(entry["audio"], sr=16000)
     # run the processor+model
     model_inputs = processor(prompt, y, device=device, return_tensors="pt").to(device)
     model_outputs = model.generate(**model_inputs, max_new_tokens=200, do_sample=False, num_beams=1)
