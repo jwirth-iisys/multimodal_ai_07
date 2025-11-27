@@ -11,6 +11,7 @@ import soundfile as sf
 from statistics import mean
 from transformers import TrainerCallback
 from torch.utils.tensorboard import SummaryWriter
+import librosa
 
 lisa_prompt = """
 Du bist ein Evaluator für ein Spoken-Question-Answering-System.
@@ -96,7 +97,7 @@ class GraniteCollator:
         for ex in examples:
             audio_info = ex["audio"]
             path = audio_info["path"]
-            array, sr = sf.read(path)      # decode WAV
+            array, sr = librosa.load(path)      # decode WAV
             if array.ndim > 1:
                 array = array.mean(axis=1)  # convert stereo → mono
             audios.append(array.astype("float32"))
